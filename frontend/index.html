@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isla de Conocimiento</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#chatbot" data-mode-link="chatbot">
+          <span class="brand-mark">IC</span>
+          <span>
+            <strong>Isla de Conocimiento</strong>
+            <small>Biblioteca y asistente offline</small>
+          </span>
+        </a>
+
+        <div class="mode-switch" role="tablist" aria-label="Modo de consulta">
+          <button class="mode-button active" type="button" role="tab" aria-selected="true" data-mode="chatbot">Chatbot</button>
+          <button class="mode-button" type="button" role="tab" aria-selected="false" data-mode="biblioteca">Biblioteca</button>
+          <button class="mode-button" type="button" role="tab" aria-selected="false" data-mode="red">Red local</button>
+        </div>
+
+        <div class="status-strip" aria-live="polite">
+          <span class="status" id="status-offline">Offline listo</span>
+          <span class="status pending" id="status-kiwix">Kiwix...</span>
+          <span class="status pending" id="status-ollama">Ollama...</span>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="mode-view active" id="chatbot-view" data-view="chatbot">
+          <section class="chat-main" aria-label="Chatbot con fuentes">
+            <div class="section-heading">
+              <div>
+                <h1>Asistente local</h1>
+                <p>Respuestas con Markdown, tablas, formulas y fuentes recuperadas de Wikipedia offline.</p>
+              </div>
+              <span class="subtle-badge">Render enriquecido</span>
+            </div>
+
+            <div class="prompt-grid" aria-label="Preguntas de ejemplo">
+              <button type="button" data-prompt="Explica que es DHCP para estudiantes de colegio">¿Que es DHCP?</button>
+              <button type="button" data-prompt="Haz una tabla comparando LAN, WAN y WLAN">Tabla LAN/WAN/WLAN</button>
+              <button type="button" data-prompt="Explica la formula E = mc^2 usando LaTeX">Formula en LaTeX</button>
+              <button type="button" data-prompt="Dame una explicacion corta sobre Cumbal, Colombia">Cumbal</button>
+            </div>
+
+            <div class="chat-log" id="chat-log" aria-live="polite">
+              <article class="message assistant">
+                <div class="message-label">Asistente</div>
+                <div class="markdown-body">
+                  <p>Hola. Puedo ayudarte a estudiar con informacion local. Mis respuestas conservan formato, formulas simples, tablas y enlaces a fuentes.</p>
+                </div>
+              </article>
+            </div>
+
+            <form class="composer" id="chat-form">
+              <textarea id="chat-input" rows="4" maxlength="1600" placeholder="Escribe tu pregunta aqui..." required></textarea>
+              <div class="composer-actions">
+                <span id="char-count">0/1600</span>
+                <button type="submit">Enviar</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <section class="mode-view" id="biblioteca-view" data-view="biblioteca">
+          <div class="library-workspace">
+            <section class="library-search" aria-label="Busqueda de articulos">
+              <div class="section-heading">
+                <div>
+                  <h1>Biblioteca Wikipedia</h1>
+                  <p>Busca articulos y leelos con el formato completo de Kiwix dentro del portal.</p>
+                </div>
+              </div>
+
+              <form class="search-row" id="search-form">
+                <input
+                  id="search-input"
+                  name="q"
+                  autocomplete="off"
+                  placeholder="Busca Colombia, Cumbal, energia solar..."
+                  minlength="2"
+                  required
+                />
+                <button type="submit">Buscar</button>
+              </form>
+
+              <div class="results-list" id="results-list" aria-live="polite">
+                <div class="empty-state">
+                  <strong>Listo para buscar</strong>
+                  <span>Los resultados priorizan articulos principales sobre anexos y paginas internas.</span>
+                </div>
+              </div>
+            </section>
+
+            <article class="reader" id="article-reader" aria-label="Lector de articulos">
+              <div class="reader-placeholder">
+                <span>Selecciona un articulo</span>
+                <p>El articulo completo se cargara en formato Kiwix/Wikipedia sin recortar informacion.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="mode-view" id="red-view" data-view="red">
+          <div class="network-band">
+            <div>
+              <h1>Red local</h1>
+              <p>Comparte este portal con dispositivos en la misma red Wi-Fi o extiendelo en Linux con AP, DHCP y DNS local.</p>
+            </div>
+            <div class="network-cards">
+              <div>
+                <span>Local</span>
+                <strong id="local-url">http://localhost:8080</strong>
+              </div>
+              <div>
+                <span>LAN</span>
+                <strong id="lan-url">http://IP-DEL-EQUIPO:8080</strong>
+              </div>
+              <div>
+                <span>Dominio futuro</span>
+                <strong>escuela.local</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
